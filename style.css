@@ -6,21 +6,25 @@ body {
 table {
     width: 100%;
     height: 70vh;
-    color: white;
-    background-color: rgb(25, 25, 25);
+    color: #f1f5f9;               
+    background-color: #0f172a;      
+    border-spacing: 6px;          
 }
 
 td {
     width: 25%;
     text-align: center;
-    background-color: #141414;
+    background-color: #1e293b;      
     font-size: 24px;
+    border-radius: 8px;            
+    transition: background-color 0.2s ease; 
 }
 
 td:hover {
-    background-color: rgb(30, 30, 30);
+    background-color: #334155;     
     cursor: pointer;
 }
+
 
 #resultArea {
     height: 30vh;
