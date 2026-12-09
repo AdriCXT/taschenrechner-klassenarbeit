@@ -1,80 +1,92 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="de">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Calculator</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
-    <link rel="manifest" href="manifest.webmanifest">
-    <script>
-        function appendOperation(operation) {
-            document.getElementById('resultArea').innerHTML += operation;
-        }
-
-        function calculateResult() {
-            let container = document.getElementById('resultArea');
-            let result = eval(container.innerHTML);
-            container.innerHTML = result;
-        }
-
-        function deleteLast() {
-            let container = document.getElementById('resultArea');
-            if (container.innerHTML.endsWith(' ')) {
-                container.innerHTML = container.innerHTML.slice(0, -3);
-            } else {
-                container.innerHTML = container.innerHTML.slice(0, -1);
-            }
-        }
-    </script>
+  <meta charset="UTF-8" />
+  <style>
+    .calculator {
+      width: 240px;
+      font-family: sans-serif;
+    }
+    #anzeige {
+      width: 100%;
+      box-sizing: border-box;
+      font-size: 1.5rem;
+      text-align: right;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+    .numpad {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+    .numpad button {
+      padding: 15px;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+    #del {
+      grid-column: span 4; /* DEL über die volle Breite */
+    }
+  </style>
 </head>
-
 <body>
-    <div id="resultArea"></div>
 
+<div class="calculator">
+  <input type="text" id="anzeige" readonly />
 
-    <table>
-        <tr>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td onclick="deleteLast()">DEL</td>
-        </tr>
-        <tr>
-            <td onclick="appendOperation(7)">7</td>
-            <td onclick="appendOperation(8)">8</td>
-            <td onclick="appendOperation(9)">9</td>
-            <td onclick="appendOperation(' / ')" class="highlight">/</td>
-        </tr>
+  <div class="numpad">
+    <button type="button" id="del">DEL</button>
 
+    <button type="button" data-val="7">7</button>
+    <button type="button" data-val="8">8</button>
+    <button type="button" data-val="9">9</button>
+    <button type="button" data-val="/">/</button>
 
-        <tr>
-            <td onclick="appendOperation(4)">4</td>
-            <td onclick="appendOperation(5)">5</td>
-            <td onclick="appendOperation(6)">6</td>
-            <td onclick="appendOperation(' * ')" class="highlight">x</td>
-        </tr>
+    <button type="button" data-val="4">4</button>
+    <button type="button" data-val="5">5</button>
+    <button type="button" data-val="6">6</button>
+    <button type="button" data-val="x">x</button>
 
-        <tr>
-            <td onclick="appendOperation(1)">1</td>
-            <td onclick="appendOperation(2)">2</td>
-            <td onclick="appendOperation(3)">3</td>
-            <td onclick="appendOperation(' + ')" class="highlight">+</td>
-        </tr>
+    <button type="button" data-val="1">1</button>
+    <button type="button" data-val="2">2</button>
+    <button type="button" data-val="3">3</button>
+    <button type="button" data-val="+">+</button>
 
+    <button type="button" data-val="0">0</button>
+    <button type="button" data-val=",">,</button>
+    <button type="button" id="gleich">=</button>
+    <button type="button" data-val="-">-</button>
+  </div>
+</div>
 
-        <tr>
-            <td onclick="appendOperation(0)">0</td>
-            <td onclick="appendOperation('.')">,</td>
-            <td onclick="calculateResult()" id="result">=</td>
-            <td onclick="appendOperation(' - ')" class="highlight">-</td>
-        </tr>
+<script>
+  const anzeige = document.getElementById("anzeige");
 
-    </table>
+  // Zahlen und Rechenzeichen einfügen
+  document.querySelectorAll(".numpad [data-val]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      anzeige.value += btn.dataset.val;
+    });
+  });
+
+  // Alles löschen (DEL)
+  document.getElementById("del").addEventListener("click", () => {
+    anzeige.value = "";
+  });
+
+  // Ergebnis berechnen (=)
+  document.getElementById("gleich").addEventListener("click", () => {
+    try {
+      // 'x' und ',' für JavaScript in '*' und '.' umwandeln
+      const rechnung = anzeige.value.replace(/x/g, "*").replace(/,/g, ".");
+      const ergebnis = Function("return " + rechnung)();
+      anzeige.value = String(ergebnis).replace(/\./g, ",");
+    } catch {
+      anzeige.value = "Fehler";
+    }
+  });
+</script>
+
 </body>
-
 </html>
